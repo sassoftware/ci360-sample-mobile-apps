@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.CI360Simple" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">@color/ci360_primary</item>
+        <item name="colorPrimaryDark">@color/ci360_primary</item>
+        <item name="colorAccent">@color/ci360_secondary</item>
+        <item name="android:windowBackground">@color/ci360_background</item>
+    </style>
+</resources>

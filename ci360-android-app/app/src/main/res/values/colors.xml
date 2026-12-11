@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Exact tokens read from the real app's runtime/active/config.json design.tokens.colors. -->
+<resources>
+    <color name="ci360_primary">#0378CD</color>
+    <color name="ci360_secondary">#14AAF5</color>
+    <color name="ci360_background">#F4F7FA</color>
+    <color name="ci360_surface">#FFFFFF</color>
+    <color name="ci360_border">#D7DEE8</color>
+    <color name="ci360_text">#333333</color>
+    <color name="ci360_muted">#666666</color>
+    <color name="ci360_light">#999999</color>
+    <color name="ci360_amber">#F59E0B</color>
+    <color name="ci360_amber_bg">#FDF1D9</color>
+    <color name="ci360_danger">#DC3545</color>
+    <color name="ci360_green">#10B981</color>
+    <color name="ci360_purple">#7B61FF</color>
+</resources>

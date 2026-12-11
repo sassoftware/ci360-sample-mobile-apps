@@ -1,0 +1,21 @@
+"use strict";
+
+//
+//#*************************************************************************************************************#
+//# Application Name: SAS CI360 React Native Demo Application                                                        #
+//# File Name: InterstitialAdView.tsx                                                                           #
+//# File Description: React Native component for displaying interstitial advertisements with native module integration. #
+//# Author: SAS Global CX-CI                                                                                    #
+//# Date: 31-October-2023
+//# Copyright  2026, SAS Institute Inc., Cary, NC, USA.  All Rights Reserved.                                   #
+//# SPDX-License-Identifier: Apache-2.0                                                                         #
+//#*************************************************************************************************************#
+//
+import { requireNativeComponent, UIManager } from 'react-native';
+const ComponentName = 'InterstitialAdView';
+const LINKING_ERROR = `The ${ComponentName} doesn't seem to be linked`;
+const InterstitialAdView = UIManager.getViewManagerConfig(ComponentName) != null ? requireNativeComponent(ComponentName) : () => {
+  throw new Error(LINKING_ERROR);
+};
+export default InterstitialAdView;
+//# sourceMappingURL=InterstitialAdView.js.map
