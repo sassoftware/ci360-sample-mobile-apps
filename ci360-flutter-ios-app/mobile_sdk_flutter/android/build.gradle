@@ -1,0 +1,69 @@
+group 'com.sas.SASIA.mobile_sdk_flutter'
+version '1.0'
+
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+
+    dependencies {
+        classpath 'com.android.tools.build:gradle:7.1.2'
+    }
+}
+
+rootProject.allprojects {
+    repositories {
+        google()
+        mavenCentral()
+        maven {
+            url 'https://sdk.ci360.sas.com/android'
+        }
+    }
+}
+
+apply plugin: 'com.android.library'
+
+android {
+    namespace 'com.sas.SASIA.mobile_sdk_flutter'
+    compileSdkVersion 36
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    defaultConfig {
+        minSdkVersion 23
+    }
+
+    sourceSets {
+        main.java.srcDirs += [
+            "../../../shared/platform/android/src/main/java"
+        ]
+    }
+}
+
+dependencies {
+    def sasCollectorJar = file("$projectDir/libs/SASCollector.jar")
+    if (!sasCollectorJar.isFile()) {
+        throw new GradleException(
+            "Provision mobile_sdk_flutter/android/libs/SASCollector.jar with tools/provision_private_assets.py"
+        )
+    }
+    api files(sasCollectorJar)
+    // SASCollector needs this internally; the plugin never declared it. Same root cause found
+    // and fixed in the RN bridge: "GSON Parsing library not available" thrown at runtime,
+    // silently breaking Initialize/diagnostics reads. Version matches the working Kotlin app.
+    implementation 'com.google.code.gson:gson:2.8.9'
+}
+
+// apply plugin: 'maven-publish'
+// publishing {
+//     publications {
+//         library(MavenPublication) {
+//             version '1.1'
+//             artifact(bundleRelease)
+//         }
+//     }
+// }

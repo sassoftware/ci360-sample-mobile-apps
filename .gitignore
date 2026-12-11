@@ -1,3 +1,9 @@
 **/SASCollector.plist
 **/SASCollector.xcframework
 **/SASCollector.jar
+**/SASCollector.jar.bak-*
+**/SASCollector.xcframework.bak-*/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
